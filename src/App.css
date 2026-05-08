@@ -1,0 +1,117 @@
+/* ── reset & base ─────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       background: #f5f5f5; color: #1a1a1a; }
+
+/* ── app shell ───────────────────────────────────────────── */
+.app { display: flex; height: 100vh; overflow: hidden; background: #fff; }
+
+/* ── sidebar ─────────────────────────────────────────────── */
+.sidebar { width: 200px; min-width: 200px; border-right: 1px solid #e8e8e8;
+           background: #fafafa; overflow-y: auto; display: flex; flex-direction: column; }
+.sidebar__header { padding: 14px 12px 8px; font-size: 11px; font-weight: 600;
+                   color: #888; letter-spacing: .07em; text-transform: uppercase;
+                   border-bottom: 1px solid #e8e8e8; }
+.sidebar__team-label { padding: 10px 12px 3px; font-size: 10px; font-weight: 600;
+                       color: #aaa; letter-spacing: .06em; text-transform: uppercase; }
+.sidebar__item { padding: 7px 12px; cursor: pointer; border-left: 2px solid transparent;
+                 transition: background .15s; }
+.sidebar__item:hover { background: #f0f0f0; }
+.sidebar__item--active { background: #fff; border-left-color: #1D9E75; }
+.sidebar__item-name { font-size: 13px; font-weight: 500; color: #1a1a1a; }
+.sidebar__item-meta { font-size: 11px; color: #999; margin-top: 1px; }
+
+/* ── main ────────────────────────────────────────────────── */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ── topbar ──────────────────────────────────────────────── */
+.topbar { padding: 12px 20px; border-bottom: 1px solid #e8e8e8;
+          display: flex; align-items: center; justify-content: space-between;
+          background: #fff; flex-shrink: 0; }
+.topbar__tabs { display: flex; gap: 6px; }
+.topbar__months { display: flex; gap: 4px; }
+.tab-btn { padding: 6px 14px; font-size: 13px; border: 1px solid #ddd;
+           border-radius: 8px; cursor: pointer; background: transparent;
+           color: #666; font-family: inherit; transition: all .15s; }
+.tab-btn:hover { background: #f5f5f5; }
+.tab-btn--active { background: #1D9E75; color: #fff; border-color: #1D9E75; }
+.month-btn { padding: 5px 11px; font-size: 12px; border: 1px solid #ddd;
+             border-radius: 8px; cursor: pointer; background: transparent;
+             color: #666; font-family: inherit; }
+.month-btn--active { background: #f0f0f0; color: #1a1a1a; border-color: #ccc; font-weight: 500; }
+
+/* ── content area ────────────────────────────────────────── */
+.content { flex: 1; overflow-y: auto; padding: 20px 24px; }
+
+/* ── IC view ─────────────────────────────────────────────── */
+.dev-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.dev-avatar { width: 44px; height: 44px; border-radius: 50%;
+              background: #E1F5EE; color: #085041; font-size: 14px;
+              font-weight: 600; display: flex; align-items: center;
+              justify-content: center; flex-shrink: 0; }
+.dev-name { font-size: 18px; font-weight: 600; color: #1a1a1a; }
+.dev-meta { font-size: 12px; color: #888; margin-top: 2px; }
+
+/* ── metric grid ─────────────────────────────────────────── */
+.metrics-grid { display: grid; grid-template-columns: repeat(5, 1fr);
+                gap: 10px; margin-bottom: 14px; }
+.metric-card { background: #fafafa; border: 1px solid #e8e8e8;
+               border-radius: 10px; padding: 12px 14px; }
+.metric-card--good { border-top: 3px solid #1D9E75; }
+.metric-card--warn { border-top: 3px solid #EF9F27; }
+.metric-card--bad  { border-top: 3px solid #E24B4A; }
+.metric-card__label { font-size: 11px; color: #888; font-weight: 500;
+                      text-transform: uppercase; letter-spacing: .04em;
+                      margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+.metric-card__value { font-size: 24px; font-weight: 600; color: #1a1a1a; line-height: 1; }
+.metric-card__unit  { font-size: 11px; color: #aaa; margin-top: 3px; }
+.metric-card__delta { font-size: 11px; margin-top: 5px; }
+
+/* ── status dot ──────────────────────────────────────────── */
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
+.status-dot--good { background: #1D9E75; }
+.status-dot--warn { background: #EF9F27; }
+.status-dot--bad  { background: #E24B4A; }
+
+/* ── delta colours ───────────────────────────────────────── */
+.delta-good    { color: #1D9E75; }
+.delta-bad     { color: #E24B4A; }
+.delta-neutral { color: #aaa; }
+
+/* ── bug alert ───────────────────────────────────────────── */
+.bug-alert { background: #FCEBEB; border: 1px solid #f0b3b3; border-radius: 8px;
+             padding: 10px 14px; font-size: 13px; color: #A32D2D; margin-bottom: 14px; }
+
+/* ── insight row ─────────────────────────────────────────── */
+.insight-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.insight-card { border: 1px solid #e8e8e8; border-radius: 10px; padding: 14px 16px; }
+.insight-card__title { font-size: 11px; font-weight: 600; text-transform: uppercase;
+                       letter-spacing: .06em; color: #888; margin-bottom: 10px; }
+.insight-card__body { font-size: 13px; color: #444; line-height: 1.7; }
+
+/* ── next steps ──────────────────────────────────────────── */
+.next-step { display: flex; align-items: flex-start; gap: 10px;
+             margin-bottom: 10px; font-size: 13px; color: #444; line-height: 1.6; }
+.next-step__num { width: 20px; height: 20px; border-radius: 50%;
+                  background: #E1F5EE; color: #085041; font-size: 11px;
+                  font-weight: 600; display: flex; align-items: center;
+                  justify-content: center; flex-shrink: 0; margin-top: 2px; }
+
+/* ── manager view ────────────────────────────────────────── */
+.manager-view__title { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+.manager-view__sub   { font-size: 13px; color: #888; margin-bottom: 16px; }
+.manager-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.manager-table th { text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 600;
+                    text-transform: uppercase; letter-spacing: .05em; color: #888;
+                    border-bottom: 1px solid #e8e8e8; }
+.manager-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; color: #444; }
+.manager-table__row { cursor: pointer; transition: background .12s; }
+.manager-table__row:hover { background: #f9f9f9; }
+.manager-table__name { font-weight: 500; color: #1a1a1a; }
+
+/* ── status pill ─────────────────────────────────────────── */
+.status-pill { display: inline-block; padding: 3px 9px; border-radius: 10px;
+               font-size: 11px; font-weight: 600; }
+.status-pill--good { background: #E1F5EE; color: #085041; }
+.status-pill--warn { background: #FAEEDA; color: #854F0B; }
+.status-pill--bad  { background: #FCEBEB; color: #A32D2D; }
